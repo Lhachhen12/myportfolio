@@ -1,0 +1,379 @@
+@import "tailwindcss";
+
+:root {
+  --primary-50: #eff6ff;
+  --primary-100: #dbeafe;
+  --primary-200: #bfdbfe;
+  --primary-300: #93c5fd;
+  --primary-400: #60a5fa;
+  --primary-500: #3b82f6;
+  --primary-600: #2563eb;
+  --primary-700: #1d4ed8;
+  --primary-800: #1e40af;
+  --primary-900: #1e3a8a;
+}
+
+@theme inline {
+  --color-primary-50: var(--primary-50);
+  --color-primary-100: var(--primary-100);
+  --color-primary-200: var(--primary-200);
+  --color-primary-300: var(--primary-300);
+  --color-primary-400: var(--primary-400);
+  --color-primary-500: var(--primary-500);
+  --color-primary-600: var(--primary-600);
+  --color-primary-700: var(--primary-700);
+  --color-primary-800: var(--primary-800);
+  --color-primary-900: var(--primary-900);
+  
+  --animate-fade-in: fadeIn 0.5s ease-in-out;
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* FIX: Force dark mode to work with class strategy */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: white;
+  color: #1f2937;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.dark body {
+  background: #111827;
+  color: #f3f4f6;
+}
+
+
+/* Custom utility classes */
+.section-container {
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1rem 1rem 3rem;
+}
+
+@media (min-width: 640px) {
+  .section-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.section-title {
+  font-size: 1.875rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+  text-align: center;
+  color: #1f2937;
+}
+
+.dark .section-title {
+  color: white;
+}
+
+.card {
+  background: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  padding: 1.5rem;
+  transition: box-shadow 0.3s;
+}
+
+.dark .card {
+  background: #1f2937;
+}
+
+.card:hover {
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+}
+
+.btn-primary {
+  background: var(--primary-600);
+  color: white;
+  font-weight: 500;
+  padding: 0.5rem 1.5rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.3s;
+  display: inline-block;
+  text-align: center;
+}
+
+.btn-primary:hover {
+  background: var(--primary-700);
+}
+
+.btn-secondary {
+  border: 2px solid var(--primary-600);
+  color: var(--primary-600);
+  font-weight: 500;
+  padding: 0.5rem 1.5rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s;
+  display: inline-block;
+  text-align: center;
+}
+
+.dark .btn-secondary {
+  border-color: var(--primary-400);
+  color: var(--primary-400);
+}
+
+.btn-secondary:hover {
+  background: var(--primary-50);
+}
+
+.dark .btn-secondary:hover {
+  background: rgb(59 130 246 / 0.3);
+}
+
+/* ============================================================
+   Modal styles — shared by Certificate & Project popups
+   ============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  padding: 1rem;
+  /* NO auto-close: only closed by explicit user action */
+}
+
+.modal-box {
+  background: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  width: 100%;
+  max-width: 42rem;       /* 672px */
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  animation: modalIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark .modal-box {
+  background: #1f2937;
+  color: #f3f4f6;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.12);
+  border: none;
+  border-radius: 9999px;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #374151;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.modal-close-btn:hover {
+  background: rgba(0, 0, 0, 0.24);
+  transform: scale(1.1);
+}
+
+.dark .modal-close-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: #e5e7eb;
+}
+
+.dark .modal-close-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.modal-header {
+  padding: 1.5rem 1.5rem 0;
+}
+
+.modal-header h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 0.25rem;
+  padding-right: 1.75rem; /* avoid overlap with close btn */
+}
+
+.dark .modal-header h2 {
+  color: #f9fafb;
+}
+
+.modal-header p {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.dark .modal-header p {
+  color: #9ca3af;
+}
+
+.modal-body {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+/* Screenshot card inside project modal */
+.screenshot-card {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.dark .screenshot-card {
+  background: #374151;
+  border-color: #4b5563;
+}
+
+.screenshot-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.screenshot-card .caption {
+  padding: 0.65rem 0.75rem;
+  font-size: 0.82rem;
+  color: #4b5563;
+  line-height: 1.4;
+}
+
+.dark .screenshot-card .caption {
+  color: #d1d5db;
+}
+
+.screenshot-card .caption strong {
+  display: block;
+  color: #1f2937;
+  margin-bottom: 0.15rem;
+  font-size: 0.85rem;
+}
+
+.dark .screenshot-card .caption strong {
+  color: #f3f4f6;
+}
+
+/* Certificate image placeholder box */
+.cert-image-box {
+  width: 100%;
+  min-height: 200px;
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  border-radius: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  border: 2px dashed var(--primary-400);
+  position: relative;
+  overflow: hidden;
+}
+
+.dark .cert-image-box {
+  background: linear-gradient(135deg, #1e3a5f 0%, #1e40af 100%);
+  border-color: var(--primary-500);
+}
+
+.cert-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+
+/* Form success state */
+.form-success {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.form-success .checkmark-circle {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 9999px;
+  background: #dcfce7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+}
+
+.dark .form-success .checkmark-circle {
+  background: #166534;
+}
+
+.form-success h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+.dark .form-success h3 {
+  color: #f9fafb;
+}
+
+.form-success p {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.dark .form-success p {
+  color: #9ca3af;
+}
+
+/* Mobile-first responsive tweaks for modals */
+@media (max-width: 639px) {
+  .modal-box {
+    max-width: 100%;
+    max-height: 95vh;
+    border-radius: 0.75rem 0.75rem 0 0;
+    align-self: flex-end;
+  }
+  .modal-overlay {
+    align-items: flex-end;
+  }
+}
