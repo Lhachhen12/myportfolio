@@ -12,8 +12,7 @@
  *     Example subject:  "Portfolio contact from {{from_name}}"
  *     Example body:     "Name: {{from_name}}\nEmail: {{from_email}}\n\n{{message}}"
  * 4.  Copy your Service ID, Template ID, and Public Key from the
- *     EmailJS dashboard and paste them into the three constants
- *     just below this comment block.
+ *     EmailJS dashboard and paste them into the .env file.
  * 5.  Done — submissions will land in your Gmail inbox.
  * ============================================================
  */
@@ -22,22 +21,22 @@ import { useState } from 'react';
 import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaDownload } from 'react-icons/fa';
 import { portfolioData } from '../constants/data';
 
-// ── Replace these three values with your own from EmailJS ──
-const EMAILJS_SERVICE_ID  = 'service_98pcfkt';   // e.g. 'service_abc123'
-const EMAILJS_TEMPLATE_ID = 'template_z8eq4x8'; // e.g. 'template_xyz789'
-const EMAILJS_PUBLIC_KEY  = 'a1hFXJ-NDqpzRtS4W';   // e.g. 'Abc1234567890'
-
 /* ── Tiny EmailJS sender (no SDK dependency needed) ── */
 async function sendEmail({ name, email, message }) {
+  // ✅ Use environment variables
+  const serviceId = import.meta.env.VITE_APP_EMAILJS_SERVICE_ID;
+  const templateId = import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID;
+  const publicKey = import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY;
+
   const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
     method: 'POST',
     headers: { 
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      service_id:  EMAILJS_SERVICE_ID,
-      template_id: EMAILJS_TEMPLATE_ID,
-      user_id:     EMAILJS_PUBLIC_KEY,
+      service_id:  serviceId,
+      template_id: templateId,
+      user_id:     publicKey,
       template_params: {
         from_name:  name,
         from_email: email,
