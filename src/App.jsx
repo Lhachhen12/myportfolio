@@ -15,6 +15,17 @@ function App() {
   const [currentPage, setCurrentPage] = useState('home');
   const [scrollTarget, setScrollTarget] = useState(null);
 
+  // Set dark mode by default on initial load
+  useEffect(() => {
+    const saved = localStorage.getItem('darkMode');
+    const isDark = saved !== null ? saved === 'true' : true; // Default to true (dark mode)
+    if (isDark) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, []);
+
   // Effect to handle scrolling after render
   useEffect(() => {
     if (scrollTarget && currentPage === 'home') {

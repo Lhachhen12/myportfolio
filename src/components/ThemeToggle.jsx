@@ -1,14 +1,17 @@
 import { useState, useEffect } from 'react';
 
 const ThemeToggle = () => {
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(true);
 
   useEffect(() => {
-    // Read persisted preference on first mount
-    const saved = localStorage.getItem('darkMode') === 'true';
-    setDarkMode(saved);
-    if (saved) {
+    // Read persisted preference on first mount, default to dark if no preference
+    const saved = localStorage.getItem('darkMode');
+    const isDark = saved !== null ? saved === 'true' : true; // Default to true (dark mode)
+    setDarkMode(isDark);
+    if (isDark) {
       document.documentElement.classList.add('dark'); // <html>
+    } else {
+      document.documentElement.classList.remove('dark');
     }
   }, []);
 
