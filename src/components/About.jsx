@@ -41,7 +41,7 @@ const About = () => {
               Background
             </h4>
             <p className="text-gray-600 dark:text-gray-400">
-              BSC CSIT student at St. Lawrence College with hands-on experience in web development and networking.
+              BSC CSIT student at St. Lawrence College with hands-on experience in web development.
               Passionate about creating efficient and scalable technological solutions.
             </p>
           </div>
@@ -102,8 +102,8 @@ const About = () => {
                   Professional Experience
                 </h4>
                 <p className="text-gray-600 dark:text-gray-400">
-                  Worked at NNINE Solution Pvt. Ltd. as Full-Stack Developer & Network Support,
-                  gaining practical experience in web development and network configuration.
+                  Worked at NNINE Solution Pvt. Ltd. as Full-Stack Developer & Cloud Support,
+                  gaining practical experience in web development.
                 </p>
               </div>
             </div>

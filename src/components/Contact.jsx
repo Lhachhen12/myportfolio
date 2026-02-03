@@ -86,69 +86,88 @@ const Contact = () => {
   return (
     <section id="contact" className="section-container">
       <h2 className="section-title">Get In Touch</h2>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
 
         {/* ── Left column: contact info ── */}
         <div className="card">
-          <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-6">
+          <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-8">
             Contact Information
           </h3>
-          <div className="space-y-6">
+          
+          <div className="space-y-8">
             {/* Email */}
-            <div className="flex items-center gap-4">
-              <div className="p-3 bg-primary-100 rounded-full dark:bg-primary-900/30">
-                <FaEnvelope className="text-primary-600 dark:text-primary-400" size={20} />
+            <div className="space-y-2">
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-primary-50 dark:bg-primary-900/20 rounded">
+                  <FaEnvelope className="text-primary-600 dark:text-primary-400" size={18} />
+                </div>
+                <p className="text-sm font-medium text-gray-700 dark:text-gray-300">Email</p>
               </div>
-              <div>
-                <p className="text-sm text-gray-500 dark:text-gray-400">Email</p>
-                <a
-                  href={`mailto:${personalInfo.email}`}
-                  className="text-gray-800 hover:text-primary-600 transition-colors dark:text-white dark:hover:text-primary-400"
-                >
-                  {personalInfo.email}
-                </a>
-              </div>
+              <a
+                href={`mailto:${personalInfo.email}`}
+                className="text-lg font-medium text-gray-900 hover:text-primary-600 transition-colors dark:text-white dark:hover:text-primary-400 block"
+              >
+                {personalInfo.email}
+              </a>
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                I typically respond within 24 hours
+              </p>
             </div>
 
             {/* Phone */}
-            <div className="flex items-center gap-4">
-              <div className="p-3 bg-primary-100 rounded-full dark:bg-primary-900/30">
-                <FaPhone className="text-primary-600 dark:text-primary-400" size={20} />
+            <div className="space-y-2">
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-primary-50 dark:bg-primary-900/20 rounded">
+                  <FaPhone className="text-primary-600 dark:text-primary-400" size={18} />
+                </div>
+                <p className="text-sm font-medium text-gray-700 dark:text-gray-300">Phone</p>
               </div>
-              <div>
-                <p className="text-sm text-gray-500 dark:text-gray-400">Phone</p>
-                <a
-                  href={`tel:${personalInfo.phone}`}
-                  className="text-gray-800 hover:text-primary-600 transition-colors dark:text-white dark:hover:text-primary-400"
-                >
-                  {personalInfo.phone}
-                </a>
-              </div>
+              <a
+                href={`tel:${personalInfo.phone}`}
+                className="text-lg font-medium text-gray-900 hover:text-primary-600 transition-colors dark:text-white dark:hover:text-primary-400 block"
+              >
+                {personalInfo.phone}
+              </a>
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                Available for calls Mon-Fri, 9AM-6PM
+              </p>
             </div>
 
             {/* Location */}
-            <div className="flex items-center gap-4">
-              <div className="p-3 bg-primary-100 rounded-full dark:bg-primary-900/30">
-                <FaMapMarkerAlt className="text-primary-600 dark:text-primary-400" size={20} />
+            <div className="space-y-2">
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-primary-50 dark:bg-primary-900/20 rounded">
+                  <FaMapMarkerAlt className="text-primary-600 dark:text-primary-400" size={18} />
+                </div>
+                <p className="text-sm font-medium text-gray-700 dark:text-gray-300">Location</p>
               </div>
-              <div>
-                <p className="text-sm text-gray-500 dark:text-gray-400">Location</p>
-                <p className="text-gray-800 dark:text-white">{personalInfo.location}</p>
-              </div>
+              <p className="text-lg font-medium text-gray-900 dark:text-white">
+                {personalInfo.location}
+              </p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                Open to remote opportunities worldwide
+              </p>
             </div>
           </div>
 
+          {/* Divider */}
+          <div className="my-8 border-t border-gray-200 dark:border-gray-700"></div>
+
           {/* Download resume */}
-          {/* <div className="mt-8 pt-8 border-t border-gray-200 dark:border-gray-700">
-            <a
-              href={personalInfo.resumeUrl}
-              download
-              className="btn-primary flex items-center justify-center gap-2 w-full"
-            >
-              <FaDownload />
-              Download Resume
-            </a>
-          </div> */}
+<div className="mt-8">
+  <a
+    href={personalInfo.resumeUrl}
+    download
+    className="group flex items-center justify-center gap-3 w-full py-3.5 px-4 border-2 border-primary-600 text-primary-600 hover:text-white hover:bg-primary-600 dark:text-primary-400 dark:border-primary-400 dark:hover:text-white dark:hover:bg-primary-600 font-medium rounded-lg transition-all duration-200"
+  >
+    <FaDownload className="group-hover:translate-y-0.5 transition-transform" />
+    <span>Download Resume</span>
+    <span className="text-sm opacity-70 ml-auto">PDF • {personalInfo.resumeSize || "3.8 MB"}</span>
+  </a>
+  <p className="text-xs text-gray-500 dark:text-gray-400 text-center mt-2">
+    Updated resume with latest projects
+  </p>
+</div>
         </div>
 
         {/* ── Right column: contact form ── */}
@@ -159,28 +178,28 @@ const Contact = () => {
 
           {/* Success state */}
           {status === 'success' ? (
-            <div className="form-success">
-              <div className="checkmark-circle">
-                <svg className="w-8 h-8 text-green-600 dark:text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="text-center py-8">
+              <div className="inline-flex items-center justify-center w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full mb-4">
+                <svg className="w-8 h-8 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <h3>Message Sent!</h3>
-              <p>Thank you for reaching out. I'll get back to you shortly.</p>
+              <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-2">Message Sent!</h3>
+              <p className="text-gray-600 dark:text-gray-400 mb-6">Thank you for reaching out. I'll get back to you shortly.</p>
               <button
                 onClick={() => setStatus('idle')}
-                className="mt-4 btn-primary"
+                className="btn-primary"
               >
                 Send Another Message
               </button>
             </div>
           ) : (
             /* Normal / sending / error form */
-            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+            <form onSubmit={handleSubmit} className="space-y-6" noValidate>
               {/* Name */}
               <div>
                 <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Name
+                  Name *
                 </label>
                 <input
                   id="name"
@@ -189,7 +208,7 @@ const Contact = () => {
                   value={form.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-primary-500 focus:border-transparent dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-primary-500 focus:border-transparent dark:border-gray-600 dark:bg-gray-700 dark:text-white"
                   placeholder="Your name"
                 />
               </div>
@@ -197,7 +216,7 @@ const Contact = () => {
               {/* Email */}
               <div>
                 <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Email
+                  Email *
                 </label>
                 <input
                   id="email"
@@ -206,40 +225,47 @@ const Contact = () => {
                   value={form.email}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-primary-500 focus:border-transparent dark:border-gray-600 dark:bg-gray-700 dark:text-white"
-                  placeholder="Your email"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-primary-500 focus:border-transparent dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+                  placeholder="your.email@example.com"
                 />
               </div>
 
               {/* Message */}
               <div>
                 <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Message
+                  Message *
                 </label>
                 <textarea
                   id="message"
                   name="message"
-                  rows="4"
+                  rows="5"
                   value={form.message}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-primary-500 focus:border-transparent dark:border-gray-600 dark:bg-gray-700 dark:text-white"
-                  placeholder="Your message..."
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-white text-gray-900 focus:ring-2 focus:ring-primary-500 focus:border-transparent dark:border-gray-600 dark:bg-gray-700 dark:text-white resize-none"
+                  placeholder="Tell me about your project, opportunity, or question..."
                 />
               </div>
 
+              {/* Form note */}
+              <p className="text-sm text-gray-500 dark:text-gray-400">
+                * Required fields
+              </p>
+
               {/* Error banner */}
               {status === 'error' && (
-                <p className="text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 rounded-lg px-3 py-2">
-                  {errorMsg}
-                </p>
+                <div className="p-4 bg-red-50 dark:bg-red-900/20 rounded-lg">
+                  <p className="text-sm text-red-600 dark:text-red-400">
+                    {errorMsg}
+                  </p>
+                </div>
               )}
 
               {/* Submit */}
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="btn-primary w-full disabled:opacity-60 disabled:cursor-not-allowed"
+                className="btn-primary w-full py-3 rounded-lg hover:shadow-md transition-all disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {status === 'sending' ? (
                   <span className="flex items-center justify-center gap-2">
@@ -247,7 +273,7 @@ const Contact = () => {
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
                     </svg>
-                    Sending…
+                    Sending...
                   </span>
                 ) : (
                   'Send Message'

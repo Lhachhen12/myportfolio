@@ -1,133 +1,160 @@
 import { useState, useEffect, useRef } from 'react';
-import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
+import { FaGithub, FaExternalLinkAlt, FaImages, FaArrowLeft, FaArrowRight } from 'react-icons/fa';
 import { portfolioData } from '../constants/data';
+import MobileSlider from './MobileSlider'; // ← shared carousel
 
-/* ── Close-button SVG ── */
 const CloseIcon = () => (
   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
   </svg>
 );
 
-/* ── Placeholder when no screenshot URL is provided ── */
-const ScreenshotPlaceholder = ({ label }) => (
-  <div
-    style={{
-      width: '100%',
-      minHeight: '180px',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      background: 'linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%)',
-      borderRadius: '0.375rem',
-    }}
-  >
-    <svg className="w-10 h-10 text-indigo-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.75 17L9 20M15 17l-.75 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
-    </svg>
-    <span className="text-indigo-600 text-xs font-medium">{label || 'Screenshot'}</span>
-  </div>
-);
-
 const Projects = () => {
   const { projects } = portfolioData;
   const [selected, setSelected] = useState(null);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
   const modalRef = useRef();
 
-  // Close modal when clicking outside
+  /* ── close modal on outside click ── */
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (selected !== null && modalRef.current && !modalRef.current.contains(event.target)) {
         setSelected(null);
+        setActiveImageIndex(0);
       }
     };
-
     document.addEventListener('mousedown', handleClickOutside);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
+    return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [selected]);
+
+  /* ── keyboard nav inside image gallery ── */
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (selected === null) return;
+      const project = projects[selected];
+      const totalImages = project.images?.length || 0;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setActiveImageIndex((prev) => (prev + 1) % totalImages);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setActiveImageIndex((prev) => (prev - 1 + totalImages) % totalImages);
+      } else if (e.key === 'Escape') {
+        setSelected(null);
+        setActiveImageIndex(0);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selected, projects]);
+
+  const handlePreviousImage = () => {
+    const totalImages = projects[selected].images?.length || 0;
+    setActiveImageIndex((prev) => (prev - 1 + totalImages) % totalImages);
+  };
+
+  const handleNextImage = () => {
+    const totalImages = projects[selected].images?.length || 0;
+    setActiveImageIndex((prev) => (prev + 1) % totalImages);
+  };
+
+  /* ── single project card ── */
+  const ProjectCard = ({ project, index }) => (
+    <div className="card group hover:scale-[1.02] transition-transform duration-300 h-full">
+      {/* Image preview */}
+      {project.images && project.images[0] && (
+        <div className="mb-4 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
+          <img
+            src={project.images[0]}
+            alt={`${project.title} preview`}
+            className="w-full h-48 object-cover"
+          />
+        </div>
+      )}
+
+      <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-2">
+        {project.title}
+      </h3>
+      <p className="text-gray-600 dark:text-gray-400 mb-4 line-clamp-3">
+        {project.summary}
+      </p>
+      <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+        <strong>Role:</strong> {project.role}
+      </p>
+      <div className="flex flex-wrap gap-2 mb-6">
+        {project.techStack.map((tech, idx) => (
+          <span
+            key={idx}
+            className="px-2 py-1 bg-primary-100 text-primary-700 rounded text-xs dark:bg-primary-900/30 dark:text-primary-300"
+          >
+            {tech}
+          </span>
+        ))}
+      </div>
+
+      <div className="flex space-x-4 mt-auto">
+        {project.github && (
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors dark:text-gray-400 dark:hover:text-primary-400"
+          >
+            <FaGithub /> Code
+          </a>
+        )}
+        <button
+          onClick={() => setSelected(index)}
+          className="flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors dark:text-gray-400 dark:hover:text-primary-400 font-medium cursor-pointer"
+        >
+          <FaImages /> View Images
+        </button>
+        {project.liveLink && (
+          <a
+            href={project.liveLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors dark:text-gray-400 dark:hover:text-primary-400"
+          >
+            <FaExternalLinkAlt /> Live
+          </a>
+        )}
+      </div>
+    </div>
+  );
+
+  /* ── mapped cards array (shared by both layouts) ── */
+  const cards = projects.map((project, index) => (
+    <ProjectCard key={index} project={project} index={index} />
+  ));
 
   return (
     <section id="projects" className="section-container">
       <h2 className="section-title">Projects</h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {projects.map((project, index) => (
-          <div key={index} className="card group hover:scale-[1.02] transition-transform duration-300">
-            <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-2">
-              {project.title}
-            </h3>
-            <p className="text-gray-600 dark:text-gray-400 mb-4">
-              {project.description}
-            </p>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
-              <strong>Role:</strong> {project.role}
-            </p>
-            <div className="flex flex-wrap gap-2 mb-6">
-              {project.techStack.map((tech, idx) => (
-                <span
-                  key={idx}
-                  className="px-2 py-1 bg-primary-100 text-primary-700 rounded text-xs dark:bg-primary-900/30 dark:text-primary-300"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-            <div className="flex space-x-4">
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors dark:text-gray-400 dark:hover:text-primary-400"
-              >
-                <FaGithub /> Code
-              </a>
-              <button
-                onClick={() => setSelected(index)}
-                className="flex items-center gap-2 text-gray-600 hover:text-primary-600 transition-colors dark:text-gray-400 dark:hover:text-primary-400 font-medium cursor-pointer"
-              >
-                <FaExternalLinkAlt /> Live Demo
-              </button>
-            </div>
-          </div>
-        ))}
+      {/* Mobile: carousel  |  Desktop (md+): original 3-col grid */}
+      <div className="md:hidden">
+        <MobileSlider>{cards}</MobileSlider>
+      </div>
+      <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {cards}
       </div>
 
-      {/* ── Project Demo Modal ── Closes on outside click ── */}
+      {/* ────────────── Image-viewer modal ────────────── */}
       {selected !== null && (() => {
         const project = projects[selected];
-
-        const screenshots =
-          project.screenshots && project.screenshots.length > 0
-            ? project.screenshots
-            : [
-                {
-                  url: null,
-                  title: 'Home / Dashboard',
-                  description: `The main landing view of ${project.title}.`,
-                },
-                {
-                  url: null,
-                  title: 'Core Feature View',
-                  description: `The primary feature area where the core logic lives.`,
-                },
-                {
-                  url: null,
-                  title: 'Responsive Layout',
-                  description: `How the application adapts on smaller screens.`,
-                },
-              ];
+        const images = project.images || [];
+        const totalImages = images.length;
+        const hasImages = totalImages > 0;
 
         return (
-          <div className="modal-overlay" role="dialog" aria-modal="true" aria-label={`${project.title} – Live Demo`}>
-            <div className="modal-box" ref={modalRef}>
+          <div className="modal-overlay" role="dialog" aria-modal="true" aria-label={`${project.title} Image Gallery`}>
+            <div className="modal-box max-w-5xl" ref={modalRef}>
               {/* Close button */}
               <button
                 className="modal-close-btn"
-                onClick={() => setSelected(null)}
-                aria-label="Close project demo"
+                onClick={() => { setSelected(null); setActiveImageIndex(0); }}
+                aria-label="Close image viewer"
               >
                 <CloseIcon />
               </button>
@@ -135,46 +162,93 @@ const Projects = () => {
               {/* Header */}
               <div className="modal-header">
                 <h2>{project.title}</h2>
-                <p>{project.role} &middot; {project.techStack.join(', ')}</p>
+                <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+                  <span>{project.role}</span>
+                  {hasImages && <span>Image {activeImageIndex + 1} of {totalImages}</span>}
+                </div>
               </div>
 
               {/* Body */}
               <div className="modal-body">
-                <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">
-                  {project.description}
-                </p>
+                {/* Project Summary */}
+                <div className="mb-6 p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg">
+                  <h3 className="font-semibold text-gray-800 dark:text-white mb-2">Project Overview</h3>
+                  <p className="text-gray-600 dark:text-gray-400">{project.summary}</p>
+                </div>
 
-                {screenshots.map((shot, i) => (
-                  <div key={i} className="screenshot-card">
-                    {shot.url ? (
-                      <img src={shot.url} alt={shot.title} />
-                    ) : (
-                      <ScreenshotPlaceholder label={shot.title} />
-                    )}
-                    <div className="caption">
-                      <strong>{shot.title}</strong>
-                      {shot.description}
+                {/* Tech Stack */}
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {project.techStack.map((tech, idx) => (
+                    <span key={idx} className="px-3 py-1 bg-primary-100 text-primary-700 rounded-full text-sm dark:bg-primary-900/30 dark:text-primary-300">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Image Gallery */}
+                {hasImages ? (
+                  <div className="mb-6">
+                    {/* Main image */}
+                    <div className="relative mb-4 rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800">
+                      <img
+                        src={images[activeImageIndex]}
+                        alt={`${project.title} - Image ${activeImageIndex + 1}`}
+                        className="w-full h-auto max-h-[500px] object-contain"
+                      />
+                      {totalImages > 1 && (
+                        <>
+                          <button onClick={handlePreviousImage} className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/60 hover:bg-black/80 text-white p-3 rounded-full transition-colors" aria-label="Previous image">
+                            <FaArrowLeft />
+                          </button>
+                          <button onClick={handleNextImage} className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/60 hover:bg-black/80 text-white p-3 rounded-full transition-colors" aria-label="Next image">
+                            <FaArrowRight />
+                          </button>
+                        </>
+                      )}
                     </div>
-                  </div>
-                ))}
 
-                {project.liveLink && (
-                  <a
-                    href={project.liveLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 font-medium transition-colors mb-4"
-                  >
-                    <FaExternalLinkAlt className="w-3.5 h-3.5" />
-                    Open Live Site
-                  </a>
+                    {/* Thumbnails */}
+                    {totalImages > 1 && (
+                      <div className="flex gap-3 justify-center overflow-x-auto py-3">
+                        {images.map((imgUrl, index) => (
+                          <button
+                            key={index}
+                            onClick={() => setActiveImageIndex(index)}
+                            className={`flex-shrink-0 w-20 h-20 rounded-md overflow-hidden border-2 transition-all ${
+                              index === activeImageIndex
+                                ? 'border-primary-500 ring-2 ring-primary-200 scale-105'
+                                : 'border-gray-300 dark:border-gray-600 hover:border-gray-400 dark:hover:border-gray-500'
+                            }`}
+                            aria-label={`View image ${index + 1}`}
+                          >
+                            <img src={imgUrl} alt={`Thumbnail ${index + 1}`} className="w-full h-full object-cover" />
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="mb-6 p-8 text-center bg-gray-50 dark:bg-gray-800/50 rounded-lg">
+                    <div className="text-gray-400 mb-3">No images available for this project</div>
+                  </div>
                 )}
 
-                <button
-                  onClick={() => setSelected(null)}
-                  className="mt-2 w-full btn-primary text-center"
-                >
-                  Close
+                {/* Links */}
+                <div className="flex flex-wrap gap-4 mb-4">
+                  {project.github && (
+                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 bg-gray-800 hover:bg-gray-900 text-white rounded-lg transition-colors">
+                      <FaGithub /> View Source Code
+                    </a>
+                  )}
+                  {project.liveLink && (
+                    <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-lg transition-colors">
+                      <FaExternalLinkAlt /> Visit Live Site
+                    </a>
+                  )}
+                </div>
+
+                <button onClick={() => { setSelected(null); setActiveImageIndex(0); }} className="w-full btn-primary text-center py-3">
+                  Close Gallery
                 </button>
               </div>
             </div>

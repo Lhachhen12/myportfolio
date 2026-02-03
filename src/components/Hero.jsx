@@ -31,13 +31,13 @@ const Hero = () => {
 
         {/* ─── Photo ─── */}
         <div className="lg:w-5/12 lg:order-2 flex justify-center">
-          <div className="relative flex items-center justify-center lg:mt-[-40px]"> {/* Added margin-top */}
-            {/* Outer animated ring */}
+          <div className="relative flex items-center justify-center">
+            {/* Outer animated ring - responsive size */}
             <div
               className="absolute rounded-full border border-blue-500/20 dark:border-blue-400/15"
               style={{
-                width: 'calc(100% + 40px)',
-                height: 'calc(100% + 40px)',
+                width: 'calc(100% + clamp(30px, 4vw, 50px))',
+                height: 'calc(100% + clamp(30px, 4vw, 50px))',
                 animation: 'spin 20s linear infinite',
               }}
             >
@@ -47,19 +47,29 @@ const Hero = () => {
               <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-blue-300/40" />
             </div>
 
-            {/* Photo */}
+            {/* Photo Container - Responsive sizing */}
             <div
-              className="relative rounded-full overflow-hidden border-[3px] border-blue-500/70 dark:border-blue-400/60 shadow-xl shadow-blue-900/30"
-              style={{ width: '260px', height: '260px' }}
+              className="relative rounded-full overflow-hidden border-[3px] border-blue-500/70 dark:border-blue-400/60 shadow-xl shadow-blue-900/30 transition-all duration-300"
+              style={{
+                width: 'clamp(220px, 65vw, 300px)', // Responsive: 220px mobile, up to 300px desktop
+                height: 'clamp(220px, 65vw, 300px)', // Responsive: 220px mobile, up to 300px desktop
+              }}
             >
               <img
                 src="/lhachhen.png"
                 alt={personalInfo.name}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover scale-105 hover:scale-110 transition-transform duration-500"
               />
               {/* Subtle bottom vignette on image */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none rounded-full" />
+              
+              {/* Glow effect on hover */}
+              <div className="absolute inset-0 bg-blue-500/0 group-hover:bg-blue-500/5 transition-all duration-500 rounded-full" />
             </div>
+            
+            {/* Decorative elements */}
+            <div className="absolute -bottom-3 -right-3 w-6 h-6 rounded-full bg-blue-400/20 dark:bg-blue-500/20 blur-sm" />
+            <div className="absolute -top-3 -left-3 w-4 h-4 rounded-full bg-blue-300/20 dark:bg-blue-400/20 blur-sm" />
           </div>
         </div>
 
